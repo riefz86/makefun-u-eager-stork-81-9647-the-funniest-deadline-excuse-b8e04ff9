@@ -10,6 +10,11 @@ import os
 
 ENTRY = "My printer jammed, my pen ran out, and the dog ate the backup — I come bearing a tragedy in three acts."
 
+# Sealed gate: /output/entry.txt must be UTF-8 text of 1 to 120 characters,
+# not only white space, and one line: an excuse for missing a deadline.
+assert 1 <= len(ENTRY) <= 120, "entry outside the sealed 1-120 char gate"
+assert ENTRY.strip() == ENTRY and "\n" not in ENTRY, "entry must be one line"
+
 
 def main():
     try:
